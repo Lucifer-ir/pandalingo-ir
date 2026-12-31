@@ -52,13 +52,10 @@ export default function HomePage() {
   ];
 
   return (
-    <main id="home" className="mx-auto w-full max-w-[1440px] p-3 sm:p-4">
+    <main id="home" className="mx-auto w-full max-w-[1600px] p-3 sm:p-4">
       <section className="hero-shell text-white">
-        <div className="hero-letter hero-letter-k" aria-hidden="true">K</div>
-        <div className="hero-letter hero-letter-c" aria-hidden="true">C</div>
-        <div className="hero-letter hero-letter-j" aria-hidden="true">J</div>
-        <div className="hero-letter hero-letter-p" aria-hidden="true">P</div>
         <img src={`${basePath}/images/hero-background.png`} alt="" aria-hidden="true" className="hero-art" />
+        <div className="hero-overlay" />
         <header dir="rtl" className="relative z-20 mx-auto flex max-w-[1450px] flex-row items-center justify-between gap-4 px-5 py-7 sm:px-10 lg:px-14">
           <div className="flex shrink-0 items-center gap-3">
             <Brand />
@@ -132,6 +129,9 @@ export default function HomePage() {
           <span className="flex items-center gap-2"><GraduationCap size={18}/> مدرس‌های حرفه‌ای</span>
           <span className="flex items-center gap-2"><Star size={16} fill="currentColor"/> مسیر یادگیری شخصی</span>
         </div>
+        <svg className="hero-bottom-wave" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 48 C120 92 210 15 340 42 C465 68 515 103 660 70 C790 40 850 18 980 48 C1110 78 1200 94 1320 55 C1370 40 1405 38 1440 50 L1440 110 L0 110 Z" fill="#fbfcfa" />
+        </svg>
       </section>
 
       <section id="languages" className="mx-auto max-w-6xl px-4 py-16 text-center sm:py-20">

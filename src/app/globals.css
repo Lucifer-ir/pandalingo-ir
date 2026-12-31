@@ -6,7 +6,7 @@
   --mint: #e8f4ec;
   --ink: #17251f;
   --muted: #7e8982;
-  --paper: #fbfcfa;
+  --paper: #F8F8F8;
 }
 
 * { box-sizing: border-box; }
@@ -15,7 +15,7 @@ html, body { direction: rtl; }
 body {
   margin: 0;
   color: var(--ink);
-  background: var(--paper);
+  background: #F8F8F8;
   font-family: Tahoma, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
