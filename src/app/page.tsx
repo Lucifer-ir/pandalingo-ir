@@ -54,8 +54,11 @@ export default function HomePage() {
   return (
     <main id="home" className="mx-auto w-full max-w-[1600px] p-3 sm:p-4">
       <section className="hero-shell text-white">
+        <span className="hero-letter hero-letter-c" aria-hidden="true">C</span>
+        <span className="hero-letter hero-letter-k" aria-hidden="true">K</span>
+        <span className="hero-letter hero-letter-j" aria-hidden="true">J</span>
+        <span className="hero-letter hero-letter-p" aria-hidden="true">P</span>
         <img src={`${basePath}/images/hero-background.png`} alt="" aria-hidden="true" className="hero-art" />
-        <div className="hero-overlay" />
         <header dir="rtl" className="relative z-20 mx-auto flex max-w-[1450px] flex-row items-center justify-between gap-4 px-5 py-7 sm:px-10 lg:px-14">
           <div className="flex shrink-0 items-center gap-3">
             <Brand />

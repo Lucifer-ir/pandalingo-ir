@@ -29,7 +29,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   overflow: hidden;
   min-height: 865px;
   border-radius: 38px 38px 0 0;
-  background: transparent;
+  background: #3AAB7F;
 }
 .hero-art {
   position: absolute;
