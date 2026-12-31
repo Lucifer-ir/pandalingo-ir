@@ -27,9 +27,8 @@ const courses = [
 
 function Brand() {
   return (
-    <a href="#home" className="flex items-center gap-2.5 text-white" aria-label="پاندا لینگو">
-      <span className="relative grid h-11 w-11 place-items-center rounded-2xl bg-white/15 text-3xl">🐼</span>
-      <span className="text-[25px] font-black tracking-tight">pandalingo</span>
+    <a href="#home" className="flex shrink-0 items-center" aria-label="پاندا لینگو">
+      <img src={`${basePath}/images/logo-header.png`} alt="Pandalingo" className="h-auto w-[150px] object-contain sm:w-[180px]" width={180} height={52} />
     </a>
   );
 }
@@ -125,11 +124,14 @@ export default function HomePage() {
           {searchDone && <p className="mt-4 rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-800">جست‌وجوی شما آماده است: {selectedLanguage?.label}، {courseType}، {age}، {level}. به بخش دوره‌ها بروید و مسیر پیشنهادی را ببینید.</p>}
         </div>
 
-        <div className="relative z-10 mx-auto mt-10 flex max-w-4xl flex-wrap items-center justify-center gap-x-10 gap-y-4 px-5 pb-9 text-sm text-white/90">
+        <div className="relative z-10 mx-auto mt-10 flex max-w-4xl flex-wrap items-center justify-center gap-x-10 gap-y-4 px-5 pb-14 text-sm text-white/90">
           <span className="flex items-center gap-2"><Users size={17}/> همراه هزاران زبان‌آموز</span>
           <span className="flex items-center gap-2"><GraduationCap size={18}/> مدرس‌های حرفه‌ای</span>
           <span className="flex items-center gap-2"><Star size={16} fill="currentColor"/> مسیر یادگیری شخصی</span>
         </div>
+        <svg className="hero-bottom-wave" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 48 C120 92 210 15 340 42 C465 68 515 103 660 70 C790 40 850 18 980 48 C1110 78 1200 94 1320 55 C1370 40 1405 38 1440 50 L1440 110 L0 110 Z" fill="#fbfcfa" />
+        </svg>
       </section>
 
       <section id="languages" className="mx-auto max-w-6xl px-4 py-16 text-center sm:py-20">
