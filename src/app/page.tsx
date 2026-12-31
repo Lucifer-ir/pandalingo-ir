@@ -17,6 +17,8 @@ const courseTypes = ["همه کلاس‌ها", "خصوصی", "گروهی", "آن
 const levels = ["همه سطوح", "مبتدی", "متوسط", "پیشرفته"];
 const ages = ["همه سنین", "کودکان", "نوجوانان", "بزرگسالان"];
 
+const basePath = process.env.NODE_ENV === "production" ? "/pandalingo-ir" : "";
+
 const courses = [
   { title: "انگلیسی مکالمه", level: "مبتدی تا متوسط", meta: "۱۲ جلسه · آنلاین", icon: "🇬🇧", tone: "bg-[#e9f3ff]", tag: "محبوب" },
   { title: "آلمانی برای شروع", level: "از صفر تا A2", meta: "۱۶ جلسه · گروهی", icon: "🇩🇪", tone: "bg-[#fff2e6]", tag: "مسیر یادگیری" },
@@ -53,21 +55,21 @@ export default function HomePage() {
   return (
     <main id="home" className="mx-auto w-full max-w-[1600px] p-3 sm:p-4">
       <section className="hero-shell text-white">
-        <img src="hero-reference.webp" alt="" className="hero-art" />
+        <img src={`${basePath}/images/hero-background.png`} alt="" aria-hidden="true" className="hero-art" />
         <div className="hero-overlay" />
-        <header className="relative z-20 mx-auto flex max-w-[1450px] items-center justify-between gap-4 px-5 py-7 sm:px-10 lg:px-14">
-          <div className="flex items-center gap-5">
-            <a href="#account" className="grid h-11 w-16 place-items-center rounded-2xl bg-white text-[#246e54] transition hover:-translate-y-0.5" aria-label="ورود به حساب"><UserRound size={21}/></a>
-            <a href="#cart" className="grid h-11 w-10 place-items-center text-white transition hover:scale-110" aria-label="سبد خرید"><ShoppingCart size={21}/></a>
-          </div>
-          <nav className="hidden items-center gap-7 lg:flex">
-            {navItems.map(([label, href]) => <a key={label} href={href} className="text-sm font-semibold text-white/90 transition hover:text-white hover:-translate-y-0.5">{label}</a>)}
-          </nav>
-          <div className="flex items-center gap-3">
+        <header dir="rtl" className="relative z-20 mx-auto flex max-w-[1450px] flex-row items-center justify-between gap-4 px-5 py-7 sm:px-10 lg:px-14">
+          <div className="flex shrink-0 items-center gap-3">
             <Brand />
             <button className="grid h-10 w-10 place-items-center rounded-xl bg-white/10 lg:hidden" onClick={() => setMobileOpen((v) => !v)} aria-label="باز کردن منو">
               {mobileOpen ? <X/> : <Menu/>}
             </button>
+          </div>
+          <nav className="hidden items-center justify-center gap-7 lg:flex">
+            {navItems.map(([label, href]) => <a key={label} href={href} className="text-sm font-semibold text-white/90 transition hover:text-white hover:-translate-y-0.5">{label}</a>)}
+          </nav>
+          <div className="flex shrink-0 items-center gap-5">
+            <a href="#cart" className="grid h-11 w-10 place-items-center text-white transition hover:scale-110" aria-label="سبد خرید"><ShoppingCart size={21}/></a>
+            <a href="#account" className="grid h-11 w-16 place-items-center rounded-2xl bg-white text-[#246e54] transition hover:-translate-y-0.5" aria-label="ورود به حساب"><UserRound size={21}/></a>
           </div>
           {mobileOpen && <nav className="absolute left-4 right-4 top-20 z-30 grid gap-1 rounded-2xl bg-white p-3 text-[#1b4c3b] shadow-xl lg:hidden">{navItems.map(([label, href]) => <a key={label} href={href} onClick={() => setMobileOpen(false)} className="rounded-xl px-4 py-3 text-sm hover:bg-emerald-50">{label}</a>)}</nav>}
         </header>
