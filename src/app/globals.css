@@ -70,39 +70,37 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .hero-letter {
   position: absolute;
   z-index: 5;
-  display: block;
-  color: #fff;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: clamp(3.5rem, 7vw, 7.5rem);
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -0.08em;
+  width: clamp(58px, 7vw, 112px);
+  height: auto;
+  overflow: visible;
   pointer-events: none;
   user-select: none;
-  background-color: #fff;
-  background-image:
-    radial-gradient(circle at 18% 24%, #fff 0 9%, transparent 10%),
-    radial-gradient(circle at 72% 68%, #2fa77e 0 16%, transparent 17%),
-    radial-gradient(circle at 48% 42%, #fff 0 13%, transparent 14%),
-    radial-gradient(circle at 86% 18%, #16815f 0 10%, transparent 11%),
-    linear-gradient(135deg, #fff 0%, #d9f4e7 48%, #269a70 100%);
-  background-size: 190% 190%;
-  background-position: 0% 50%;
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 2px 3px rgba(13, 91, 64, .12));
-  animation: hero-letter-flow 5.5s ease-in-out infinite alternate;
+  filter: drop-shadow(0 5px 5px rgba(5, 77, 54, .18));
 }
-.hero-letter-k { top: 20%; left: 7%; animation-delay: -1.2s; }
-.hero-letter-c { top: 20%; right: 7%; animation-delay: -3.1s; }
-.hero-letter-j { bottom: 11%; left: 7%; animation-delay: -2.2s; }
-.hero-letter-p { bottom: 11%; right: 7%; animation-delay: -.5s; }
+.hero-letter-k { top: 20%; left: 7%; transform: rotate(-13deg); }
+.hero-letter-c { top: 20%; right: 7%; transform: rotate(12deg); }
+.hero-letter-j { bottom: 11%; left: 7%; transform: rotate(9deg); }
+.hero-letter-p { bottom: 11%; right: 7%; transform: rotate(-11deg); }
 
-@keyframes hero-letter-flow {
-  0% { background-position: 0% 20%; }
-  50% { background-position: 100% 75%; }
-  100% { background-position: 30% 100%; }
+.hero-orb {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.hero-orb-one { animation: orb-drift-one 5.8s ease-in-out infinite alternate; }
+.hero-orb-two { animation: orb-drift-two 6.6s ease-in-out infinite alternate; }
+.hero-orb-three { animation: orb-drift-three 7.2s ease-in-out infinite alternate; }
+
+@keyframes orb-drift-one {
+  from { transform: translate(-15px, 22px) scale(.8); }
+  to { transform: translate(95px, 115px) scale(1.12); }
+}
+@keyframes orb-drift-two {
+  from { transform: translate(-75px, -70px) scale(1.05); }
+  to { transform: translate(5px, -125px) scale(.76); }
+}
+@keyframes orb-drift-three {
+  from { transform: translate(35px, -110px) scale(.75); }
+  to { transform: translate(-45px, -10px) scale(1.08); }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-letter { animation: none; }

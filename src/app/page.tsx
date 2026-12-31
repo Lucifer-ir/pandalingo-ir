@@ -33,6 +33,29 @@ function Brand() {
   );
 }
 
+function HeroLetter({ letter, className }: { letter: string; className: string }) {
+  const clipId = `hero-letter-clip-${letter.toLowerCase()}`;
+  return (
+    <svg className={`hero-letter ${className}`} viewBox="0 0 150 170" aria-hidden="true">
+      <defs>
+        <clipPath id={clipId}>
+          <text x="75" y="137" textAnchor="middle" fontFamily="Arial, Helvetica, sans-serif" fontSize="148" fontWeight="900">{letter}</text>
+        </clipPath>
+        <radialGradient id={`hero-orb-a-${letter}`}><stop offset="0" stopColor="#fff" /><stop offset=".48" stopColor="#e7fff3" /><stop offset="1" stopColor="#39b987" /></radialGradient>
+        <radialGradient id={`hero-orb-b-${letter}`}><stop offset="0" stopColor="#fff" /><stop offset=".55" stopColor="#78dfb5" /><stop offset="1" stopColor="#087b59" /></radialGradient>
+      </defs>
+      <g clipPath={`url(#${clipId})`}>
+        <rect width="150" height="170" fill="#fff" />
+        <circle className="hero-orb hero-orb-one" cx="22" cy="35" r="34" fill={`url(#hero-orb-a-${letter})`} />
+        <circle className="hero-orb hero-orb-two" cx="122" cy="115" r="29" fill={`url(#hero-orb-b-${letter})`} />
+        <circle className="hero-orb hero-orb-three" cx="70" cy="155" r="22" fill={`url(#hero-orb-a-${letter})`} />
+      </g>
+      <text x="75" y="137" textAnchor="middle" fontFamily="Arial, Helvetica, sans-serif" fontSize="148" fontWeight="900" fill="none" stroke="#fff" strokeWidth="9" strokeLinejoin="round">{letter}</text>
+      <text x="75" y="137" textAnchor="middle" fontFamily="Arial, Helvetica, sans-serif" fontSize="148" fontWeight="900" fill="none" stroke="rgba(255,255,255,.55)" strokeWidth="2" strokeLinejoin="round">{letter}</text>
+    </svg>
+  );
+}
+
 export default function HomePage() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [language, setLanguage] = useState("english");
@@ -54,10 +77,10 @@ export default function HomePage() {
   return (
     <main id="home" className="mx-auto w-full max-w-[1600px] p-3 sm:p-4">
       <section className="hero-shell text-white">
-        <span className="hero-letter hero-letter-c" aria-hidden="true">C</span>
-        <span className="hero-letter hero-letter-k" aria-hidden="true">K</span>
-        <span className="hero-letter hero-letter-j" aria-hidden="true">J</span>
-        <span className="hero-letter hero-letter-p" aria-hidden="true">P</span>
+        <HeroLetter letter="K" className="hero-letter-k" />
+        <HeroLetter letter="C" className="hero-letter-c" />
+        <HeroLetter letter="J" className="hero-letter-j" />
+        <HeroLetter letter="P" className="hero-letter-p" />
         <img src={`${basePath}/images/hero-background.png`} alt="" aria-hidden="true" className="hero-art" />
         <header dir="rtl" className="relative z-20 mx-auto flex max-w-[1450px] flex-row items-center justify-between gap-4 px-5 py-7 sm:px-10 lg:px-14">
           <div className="flex shrink-0 items-center gap-3">
