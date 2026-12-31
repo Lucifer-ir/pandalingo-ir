@@ -52,7 +52,7 @@ export default function HomePage() {
   ];
 
   return (
-    <main id="home" className="mx-auto w-full max-w-[1600px] p-3 sm:p-4">
+    <main id="home" className="mx-auto w-full max-w-[1440px] p-3 sm:p-4">
       <section className="hero-shell text-white">
         <img src={`${basePath}/images/hero-background.png`} alt="" aria-hidden="true" className="hero-art" />
         <div className="hero-overlay" />
