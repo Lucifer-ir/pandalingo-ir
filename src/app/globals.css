@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+:root {
+  --green: #36a77f;
+  --green-dark: #075c49;
+  --mint: #e8f4ec;
+  --ink: #17251f;
+  --muted: #7e8982;
+  --paper: #fbfcfa;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: Tahoma, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+::selection { color: white; background: #218766; }
+
+.hero-shell {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 865px;
+  border-radius: 38px;
+  background: #37a87f;
+}
+.hero-art {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(20, 135, 98, .05), rgba(17, 111, 81, .02));
+}
+.glass-card {
+  box-shadow: 0 18px 45px rgba(16, 46, 34, .12), 0 3px 9px rgba(16, 46, 34, .07);
+}
+.soft-card {
+  box-shadow: 0 12px 35px rgba(24, 60, 43, .06);
+}
+.select-field {
+  appearance: none;
+  background: #f8f9f8;
+  border: 1px solid #e8ece8;
+  border-radius: 10px;
+  color: #77817b;
+  padding: 17px 18px;
+  width: 100%;
+  outline: none;
+}
+.select-field:focus { border-color: #59ac87; box-shadow: 0 0 0 3px rgba(54,167,127,.12); }
+.panda-dot {
+  background: radial-gradient(circle at 35% 30%, #70d5a9, #16805e 72%);
+}
+@media (max-width: 768px) {
+  .hero-shell { min-height: 790px; border-radius: 25px; }
+  .hero-art { object-position: 48% top; opacity: .72; }
+}
