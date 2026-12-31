@@ -82,25 +82,19 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .hero-letter-j { bottom: 11%; left: 7%; transform: rotate(9deg); }
 .hero-letter-p { bottom: 11%; right: 7%; transform: rotate(-11deg); }
 
-.hero-orb {
-  transform-box: fill-box;
+.hero-fluid-orb {
+  transform-box: view-box;
   transform-origin: center;
+  animation: hero-fluid-travel 4.8s cubic-bezier(.45, 0, .55, 1) infinite alternate;
 }
-.hero-orb-one { animation: orb-drift-one 5.8s ease-in-out infinite alternate; }
-.hero-orb-two { animation: orb-drift-two 6.6s ease-in-out infinite alternate; }
-.hero-orb-three { animation: orb-drift-three 7.2s ease-in-out infinite alternate; }
+.hero-letter-c .hero-fluid-orb { animation-delay: -1.2s; }
+.hero-letter-j .hero-fluid-orb { animation-delay: -2.4s; }
+.hero-letter-p .hero-fluid-orb { animation-delay: -3.5s; }
 
-@keyframes orb-drift-one {
-  from { transform: translate(-15px, 22px) scale(.8); }
-  to { transform: translate(95px, 115px) scale(1.12); }
-}
-@keyframes orb-drift-two {
-  from { transform: translate(-75px, -70px) scale(1.05); }
-  to { transform: translate(5px, -125px) scale(.76); }
-}
-@keyframes orb-drift-three {
-  from { transform: translate(35px, -110px) scale(.75); }
-  to { transform: translate(-45px, -10px) scale(1.08); }
+@keyframes hero-fluid-travel {
+  0% { transform: translate(20px, 48px) rotate(-24deg) scale(.88); }
+  45% { transform: translate(73px, 83px) rotate(8deg) scale(1.05); }
+  100% { transform: translate(118px, 112px) rotate(26deg) scale(.9); }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-letter { animation: none; }
