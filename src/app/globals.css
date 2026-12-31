@@ -29,7 +29,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   overflow: hidden;
   min-height: 865px;
   border-radius: 38px 38px 0 0;
-  background: #3AAB7F;
+  background: transparent;
 }
 .hero-art {
   position: absolute;
@@ -70,12 +70,18 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .hero-letter {
   position: absolute;
   z-index: 5;
-  width: clamp(58px, 7vw, 112px);
+  width: auto;
+  min-width: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(2.4rem, 4.5vw, 4.8rem);
+  font-weight: 800;
+  line-height: 1;
+  color: #fff;
+  text-shadow: none;
   height: auto;
   overflow: visible;
   pointer-events: none;
   user-select: none;
-  filter: drop-shadow(0 5px 5px rgba(5, 77, 54, .18));
 }
 .hero-letter-k { top: 20%; left: 7%; transform: rotate(-13deg); }
 .hero-letter-c { top: 20%; right: 7%; transform: rotate(12deg); }
@@ -100,7 +106,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .hero-letter { animation: none; }
 }
 @media (max-width: 768px) {
-  .hero-letter { font-size: clamp(2.75rem, 12vw, 5rem); }
+  .hero-letter { font-size: clamp(2rem, 9vw, 3.5rem); }
   .hero-letter-k, .hero-letter-j { left: 4%; }
   .hero-letter-c, .hero-letter-p { right: 4%; }
 }

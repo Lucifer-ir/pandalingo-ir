@@ -34,39 +34,7 @@ function Brand() {
 }
 
 function HeroLetter({ letter, className }: { letter: string; className: string }) {
-  const clipId = `hero-letter-clip-${letter.toLowerCase()}`;
-  const orbId = `hero-letter-orb-${letter.toLowerCase()}`;
-  const shineId = `hero-letter-shine-${letter.toLowerCase()}`;
-  return (
-    <svg className={`hero-letter ${className}`} viewBox="0 0 150 170" aria-hidden="true">
-      <defs>
-        <clipPath id={clipId}>
-          <text x="75" y="137" textAnchor="middle" fontFamily="Arial, Helvetica, sans-serif" fontSize="148" fontWeight="900">{letter}</text>
-        </clipPath>
-        <radialGradient id={orbId} cx="28%" cy="35%" r="78%">
-          <stop offset="0" stopColor="#ffffff" />
-          <stop offset=".28" stopColor="#f1fff8" />
-          <stop offset=".58" stopColor="#a9e8cf" />
-          <stop offset=".82" stopColor="#42b98b" />
-          <stop offset="1" stopColor="#087b59" />
-        </radialGradient>
-        <linearGradient id={shineId} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#ffffff" stopOpacity=".95" />
-          <stop offset=".48" stopColor="#ffffff" stopOpacity=".15" />
-          <stop offset="1" stopColor="#087b59" stopOpacity=".4" />
-        </linearGradient>
-      </defs>
-      <text x="75" y="137" textAnchor="middle" fontFamily="Arial, Helvetica, sans-serif" fontSize="148" fontWeight="900" fill="#fff">{letter}</text>
-      <g clipPath={`url(#${clipId})`}>
-        <g className="hero-fluid-orb">
-          <ellipse cx="0" cy="0" rx="48" ry="31" fill={`url(#${orbId})`} />
-          <ellipse cx="-8" cy="-1" rx="36" ry="27" fill="none" stroke="#fff" strokeOpacity=".72" strokeWidth="5" />
-          <ellipse cx="-14" cy="-2" rx="25" ry="21" fill="none" stroke="#d8f7e9" strokeOpacity=".8" strokeWidth="3" />
-          <path d="M-34 -13 C-17 -34 13 -34 33 -13" fill="none" stroke={`url(#${shineId})`} strokeWidth="7" strokeLinecap="round" />
-        </g>
-      </g>
-    </svg>
-  );
+  return <span className={`hero-letter ${className}`} aria-hidden="true">{letter}</span>;
 }
 export default function HomePage() {
   const [mobileOpen, setMobileOpen] = useState(false);
